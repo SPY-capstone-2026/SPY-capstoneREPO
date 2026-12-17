@@ -174,7 +174,7 @@ npx expo start --web --clear --port 8081
 - [ ] `model_used` 표시와 실제 내부 평균 대체 경로 구분
 - [ ] 실제값 대조, 시계열 분할 및 오차 측정은 모델 정확도 실험으로 별도 기록
 
-기존 AI 비교 리포트의 수치를 최신 ARIMA 재측정 결과로 사용하지 않습니다. `api/ai/tests/test_engine.py`는 별도 시드 데이터 준비가 필요한 개발 테스트이며, 서버 운영 의존성은 `api/requirements.txt` 기준입니다.
+기존 AI 비교 리포트의 수치를 최신 ARIMA 재측정 결과로 사용하지 않습니다. AI 엔진 단독 실행 확인은 api/ai/test_challenge.py로 하며, 서버 운영 의존성은 `api/requirements.txt` 기준입니다.
 
 ## 11. CSV / XLSX 가져오기
 
