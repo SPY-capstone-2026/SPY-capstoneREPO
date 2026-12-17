@@ -484,9 +484,10 @@ SPY-capstoneREPO/
 │       │   ├── engine.py             # 엔진 통합 진입점
 │       │   ├── llm_client.py         # LLM 호출 및 대체 문구
 │       │   └── report.py             # 리포트 관련 분석·총평
-│       ├── tests/                    # AI 개발 테스트
 │       ├── notebooks/                # 분석 및 모델 실험
-│       └── README.md                 # AI 개발 참고 문서
+│       ├── test_challenge.py         # 챌린지 생성 실행 예제
+│       ├── test_report_mock.py       # 리포트 총평 확인
+│       └── README.md                 # AI 엔진 설명 및 실행 방법
 ├── frontend/
 │   ├── index.html                    # README 정적 뷰어
 │   └── mobile/                       # 실제 React Native / Expo 앱
@@ -574,7 +575,7 @@ npx tsc --noEmit
 | [API 명세](./docs/api.md) | 엔드포인트, 요청·응답 및 인증 방식 |
 | [시스템 아키텍처](./docs/architecture.md) | 시스템 설계, 데이터 처리 구조 및 주요 모듈 |
 | [프론트엔드 README](./frontend/mobile/README.md) | Expo 환경 설정, 화면 구성 및 프론트 연동 |
-| [AI README](./api/ai/README.md) | AI 개발 단계 참고 자료. 현재 운영 예측 모델과 조건은 본 문서 및 `prediction.py` 기준 |
+| [AI README](./api/ai/README.md) | AI 엔진 구성과 실행 방법. 현재 운영 예측 모델과 조건은 본 문서 및 `prediction.py` 기준 |
 | [AI 예측모델 비교리포트](./docs/AI%20예측모델%20비교리포트.md) | 예측 모델 비교 및 실험 과정 |
 | [PMF](./docs/PMF.md) | 서비스 기획 및 문제·시장 분석 |
 | [Elevator Speech](./docs/elevator_speech.md) | 프로젝트 소개 자료 |
