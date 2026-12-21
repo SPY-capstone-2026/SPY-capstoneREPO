@@ -118,7 +118,7 @@ flowchart TD
 ### 3.2. 소비 기록 및 파일 가져오기
 
 - 날짜, 금액, 결제처, 카테고리 및 메모를 입력하여 지출을 기록하고 기존 기록을 수정하거나 삭제합니다.
-- 거래처를 바탕으로 서버의 카테고리 추천·자동 분류를 활용할 수 있습니다.
+- 거래처를 바탕으로 서버의 카테고리 추천·자동 분류를 활용할 수 있습니다. 사용자가 직접 고르거나 고친 카테고리는 거래처별로 기억해 다음 추천에 반영하며, 추천 결과는 항상 해당 사용자가 가진 카테고리 안에서 제안합니다.
 - CSV/XLSX 가져오기는 파일 선택, 미리보기, 행 선택, 카테고리 지정, 확정 등록으로 구성됩니다.
 - 서버의 가져오기 기능은 수입·환불 등 제외 대상의 구분, 중복 등록 방지 및 등록 결과 반환을 지원합니다. 지원 형식은 CSV/XLSX이며 파일당 최대 5 MiB입니다.
 
@@ -126,13 +126,15 @@ flowchart TD
 
 소비 탭의 **항목별 예산**에서 카테고리별 월 예산, 알림 기준 및 데일리 챌린지 대상 여부를 설정할 수 있습니다. 실제 월 누적 지출과 예산을 비교하여 사용률을 확인하고, 예산 변경 이력을 리포트에 반영합니다.
 
-현재 지출이 예산을 초과했거나 예상 지출에 따른 압박도가 높으면 관련 화면에서 예산 점검을 안내합니다. 예산 변경 조건에 따라 아직 완료되지 않은 챌린지의 재생성이 예약될 수 있습니다.
+현재 지출이 예산을 초과했거나 예상 지출에 따른 압박도가 높으면 관련 화면에서 예산 점검을 안내합니다. 예산을 늘렸고 해당 카테고리가 챌린지 대상이면, 오늘 아직 완료 표시하지 않은 챌린지만 새 예산 기준으로 다시 만들도록 예약됩니다.
 
 ### 3.4. 데일리 챌린지
 
 카테고리별 예상 지출, 월 예산 및 남은 예산을 바탕으로 하루에 실천할 목표를 생성합니다. 압박도 상위 카테고리에서 최대 3개, 조건을 만족하는 무지출 연속 보너스 목표를 최대 1개 생성하여 하루 최대 4개의 챌린지를 제안합니다.
 
 챌린지 화면에서 목표 문구, 난이도, 소비 한도, 달성 시 획득할 XP 및 진행 상태를 확인할 수 있습니다. 완료 표시는 즉시 성공을 의미하지 않으며, 서버의 검증을 거쳐 최종 결과를 확정합니다.
+
+서버는 지난 챌린지를 날짜별로 조회하는 기록 API(기본 최근 30일, 결과별 필터 지원)와 주간 달성 개수, 연속 달성일, 카테고리별 달성률 통계를 제공합니다.
 
 ### 3.5. 주간·월간 소비 리포트
 
@@ -142,7 +144,7 @@ flowchart TD
 | 월간 리포트 | 월 누적 지출, 월 예산, 월말 전망, 주차별·요일별 소비 패턴 |
 | 공통 | 챌린지 성과, 경험치, 예산 변경 내역 및 소비 분석 총평 |
 
-홈·리포트의 월말 전망은 현재 월 지출 속도를 이용한 계산이며, 챌린지 생성에 사용되는 ARIMA 기반 예측과 계산 경로가 다릅니다. AI 총평은 서버가 집계한 소비 정보를 바탕으로 생성됩니다.
+홈·리포트의 월말 전망은 현재 월 지출 속도를 이용한 계산이며, 챌린지 생성에 사용되는 ARIMA 기반 예측과 계산 경로가 다릅니다. AI 총평은 서버가 집계한 소비 정보를 바탕으로 생성됩니다. 이 밖에 최근 여러 달의 카테고리별 월 지출 합계를 한 번에 조회하는 API도 제공합니다.
 
 ### 3.6. 캐릭터 성장, 상점 및 방 꾸미기
 
@@ -154,6 +156,8 @@ flowchart TD
 ### 3.7. 소셜 및 마이페이지
 
 소셜 화면에서 닉네임을 이용해 친구를 검색하고, 친구 요청·수락·거절·취소·삭제 및 공개 프로필 조회를 이용할 수 있습니다. 친구의 레벨, 캐릭터 및 공개된 꾸미기 정보를 확인할 수 있으며, 개인 소비 내역이나 예산 등 금융정보는 친구 공개 프로필에 포함하지 않습니다.
+
+서버는 나와 친구를 챌린지 달성 개수 순으로 비교하는 친구 랭킹(주간·월간·전체)도 제공합니다. 랭킹에는 달성 개수만 공개하며, 어떤 카테고리의 챌린지였는지나 실패·미도전 정보는 내보내지 않습니다.
 
 마이페이지에서는 닉네임, 이메일, 소득 유형, 수입일, 소비 성향 등 계정 정보를 수정하고 성장 상태 및 알림 선호 설정을 관리합니다. 알림 선호 설정과 실제 푸시 알림 전송은 구분됩니다.
 
@@ -271,6 +275,24 @@ GitHub Actions의 예약 작업은 한국 시간 매일 00:05에 보호된 서�
 금액 한도가 있는 목표는 해당 일자·카테고리의 등록 지출과 한도를 비교하여 성공 여부를 결정합니다. 금액 한도가 없는 기본 챌린지는 별도의 승인 정책을 따릅니다. 완료 표시 자체로는 XP가 지급되지 않으며, 성공 확정 시 XP, 레벨업 시 포인트 및 지정 보상을 처리합니다. 검증 요청이 반복되더라도 보상이 중복 지급되지 않도록 상태 및 보상 처리를 설계했습니다.
 
 관련 코드: [challenges_router.py](./api/routers/challenges_router.py), [challenge_verification_service.py](./api/services/challenge_verification_service.py), [leveling.py](./api/services/leveling.py), [verify-challenges.yml](./.github/workflows/verify-challenges.yml).
+
+### 4.5. 백엔드 설계 및 구현
+
+FastAPI 서버는 **라우터(HTTP 입출력) → 서비스(도메인 로직) → 모델(DB)** 3계층으로 구성했습니다. 정산·통계·소셜·예산 재생성처럼 규칙이 복잡한 로직은 `services/`로 분리했습니다.
+
+| 영역 | 구현 내용 |
+| --- | --- |
+| 챌린지 정산 | 완료 표시는 `VERIFYING` 전환만 하고, XP·포인트는 정산에서만 지급합니다. 챌린지 대상 날짜의 지출로 판정하고 상태 변경과 보상을 한 번의 커밋으로 확정하며, 행 잠금과 상태 전이로 중복 지급을 막습니다. 스케줄러 호출에 더해 사용자 조회 시에도 밀린 정산을 보정합니다. |
+| 레벨·포인트 | 레벨업마다 포인트를 지급하고 5의 배수 레벨에는 보너스와 전용 아이템을 지급합니다. 포인트 변동은 잔액과 함께 기록합니다. |
+| 예산 변경 | 변경 이력을 남기고, 예산을 늘리면 오늘 완료 표시하지 않은 챌린지만 백그라운드에서 새 예산 기준으로 재생성합니다. |
+| 카테고리 자동 분류 | 사용자가 고른 카테고리를 거래처별로 기억하고, 없으면 키워드 사전으로 추천합니다. 추천은 항상 사용자가 가진 카테고리 안에서 합니다. |
+| 리포트 | 종료된 기간은 캐시해 LLM 총평 중복 호출을 막고, 거래 변경이나 정산 시 캐시를 무효화합니다. |
+| 소셜 | 친구 관계는 `pair_key` 유니크 제약으로 중복을 막고, 친구 랭킹은 달성 개수만 공개합니다. 친구에게 보이는 응답에는 금융정보를 포함하지 않습니다. |
+| 동시성 | PostgreSQL advisory lock으로 챌린지 생성을 직렬화하고, 유니크 제약 위반은 409로 변환합니다. |
+| 시간 처리 | 서버가 UTC이므로 챌린지 날짜·정산 기준은 KST 헬퍼(`time_utils.py`)로 계산합니다. |
+| 테스트 | `api/test/`의 테스트는 임시 SQLite에서 실행하며 AI 엔진·LLM은 대역으로 대체합니다. |
+
+관련 코드: [routers/](./api/routers/), [services/](./api/services/), [challenge_verification_service.py](./api/services/challenge_verification_service.py), [category_classifier.py](./api/services/category_classifier.py), [social_service.py](./api/services/social_service.py).
 
 ---
 
@@ -462,15 +484,48 @@ SPY-capstoneREPO/
 │       └── verify-challenges.yml      # 일일 챌린지 정산 예약
 ├── api/                              # FastAPI 백엔드
 │   ├── main.py                       # 서버 진입점 및 라우터 구성
-│   ├── auth.py                       # 인증 처리
+│   ├── auth.py                       # 인증 처리 (JWT, 비밀번호 해시)
 │   ├── models.py                     # DB 모델
 │   ├── schemas.py                    # API 요청·응답 관련 스키마
-│   ├── serializers.py                # 응답 데이터 변환
+│   ├── serializers.py                # 응답 데이터 변환 (친구 공개 정보 분리 포함)
 │   ├── routers/                      # 기능별 API
+│   │   ├── auth_router.py            # 회원가입·로그인
+│   │   ├── users_router.py           # 내 정보 조회·수정
+│   │   ├── transactions_router.py    # 거래 CRUD, 카테고리 추천, 파일 가져오기
+│   │   ├── categories_router.py      # 카테고리별 예산, 예산 변경 이력
+│   │   ├── reports_router.py         # 주간·월간·카테고리별 월 합계 리포트
+│   │   ├── challenges_router.py      # 챌린지 생성·조회·상태 변경·기록·통계
+│   │   ├── shop_router.py            # 상점·인벤토리·장착
+│   │   ├── social_router.py          # 친구·공개 프로필·랭킹
+│   │   └── internal_router.py        # 외부 스케줄러용 정산 API (CRON_SECRET)
 │   ├── services/                     # 도메인 로직 및 데이터 처리
+│   │   ├── challenge_verification_service.py   # 자정 정산 및 보상 확정
+│   │   ├── challenge_regeneration_service.py   # 예산 증액 시 챌린지 재생성
+│   │   ├── challenge_service.py                # 기본 챌린지, 생성 직렬화(advisory lock)
+│   │   ├── challenge_history_service.py        # 지난 챌린지 날짜별 조회
+│   │   ├── challenge_stats_service.py          # 달성 개수·연속 달성일·카테고리 통계
+│   │   ├── leveling.py                         # XP·레벨·포인트 보상
+│   │   ├── budget_service.py                   # 예산 변경 이력
+│   │   ├── category_classifier.py              # 거래처 기반 카테고리 자동 분류
+│   │   ├── transaction_import_service.py       # CSV/XLSX 가져오기
+│   │   ├── reports_service.py                  # 리포트 집계 계산
+│   │   ├── report_cache_service.py             # 종료된 기간 리포트 캐시
+│   │   ├── shop_service.py                     # 아이템 구매·장착
+│   │   ├── social_service.py                   # 친구 관계·랭킹
+│   │   ├── common_service.py                   # 기본 카테고리 설정
+│   │   └── time_utils.py                       # KST 기준 시간 헬퍼
 │   ├── migrations/                   # 기존 DB 스키마 변경 이력
 │   ├── test/                         # 백엔드 테스트
-│   ├── conftest.py                   # 테스트 설정
+│   │   ├── test_challenge_verification.py      # 정산·보상 검증
+│   │   ├── test_challenge_history.py           # 챌린지 기록 조회
+│   │   ├── test_budget_and_regeneration.py     # 예산 변경·챌린지 재생성
+│   │   ├── test_social.py                      # 친구 관계
+│   │   ├── test_signup_nickname_ranking.py     # 닉네임·친구 랭킹
+│   │   ├── test_transaction_import.py          # 파일 가져오기
+│   │   ├── test_category_monthly.py            # 카테고리별 월 합계
+│   │   ├── test_seed_generation.py             # 시드 데이터 생성
+│   │   └── pg_concurrency_check.py             # PostgreSQL 동시성 점검 스크립트
+│   ├── conftest.py                   # 테스트 설정 (임시 SQLite, AI 엔진 대역)
 │   ├── seed_all.py                    # 개발용 데이터 초기화 스크립트
 │   ├── seed_shop_catalog.py           # 상점 데이터 관련 스크립트
 │   ├── requirements.txt              # 서버 의존성
@@ -518,14 +573,18 @@ SPY-capstoneREPO/
 
 | 기능 | 코드 위치 |
 | --- | --- |
-| 회원 및 프로필 | [auth_router.py](./api/routers/auth_router.py), [users_router.py](./api/routers/users_router.py) |
+| 회원 및 프로필 | [auth_router.py](./api/routers/auth_router.py), [users_router.py](./api/routers/users_router.py), [auth.py](./api/auth.py) |
 | 지출 관리 및 파일 가져오기 | [transactions_router.py](./api/routers/transactions_router.py), [transaction_import_service.py](./api/services/transaction_import_service.py) |
-| 카테고리 및 예산 | [categories_router.py](./api/routers/categories_router.py) |
-| 리포트 | [reports_router.py](./api/routers/reports_router.py) |
+| 카테고리 자동 분류 | [category_classifier.py](./api/services/category_classifier.py) |
+| 카테고리 및 예산 | [categories_router.py](./api/routers/categories_router.py), [budget_service.py](./api/services/budget_service.py) |
+| 예산 변경에 따른 챌린지 재생성 | [challenge_regeneration_service.py](./api/services/challenge_regeneration_service.py) |
+| 리포트 | [reports_router.py](./api/routers/reports_router.py), [reports_service.py](./api/services/reports_service.py), [report_cache_service.py](./api/services/report_cache_service.py) |
 | 챌린지 | [challenges_router.py](./api/routers/challenges_router.py), [challenge_verification_service.py](./api/services/challenge_verification_service.py) |
+| 챌린지 기록·통계 | [challenge_history_service.py](./api/services/challenge_history_service.py), [challenge_stats_service.py](./api/services/challenge_stats_service.py) |
+| 자동 정산 (내부 API) | [internal_router.py](./api/routers/internal_router.py), [time_utils.py](./api/services/time_utils.py) |
 | AI 분석 | [moni_engine/](./api/ai/moni_engine/) |
-| 성장 및 상점 | [leveling.py](./api/services/leveling.py), [shop_service.py](./api/services/shop_service.py) |
-| 소셜 | [social_router.py](./api/routers/social_router.py) |
+| 성장 및 상점 | [leveling.py](./api/services/leveling.py), [shop_router.py](./api/routers/shop_router.py), [shop_service.py](./api/services/shop_service.py) |
+| 소셜 | [social_router.py](./api/routers/social_router.py), [social_service.py](./api/services/social_service.py) |
 | 화면 및 라우팅 | [app/](./frontend/mobile/app/) |
 | 캐릭터·방 편집 | [CharacterRoom.tsx](./frontend/mobile/components/CharacterRoom.tsx) |
 | 공통 테마 | [MoniThemeContext.tsx](./frontend/mobile/contexts/MoniThemeContext.tsx) |
@@ -544,8 +603,19 @@ SPY-capstoneREPO/
 | AI 및 챌린지 | 데이터 조건별 모델 선택, 목표 산정, 완료 대기, 성공·실패 검증 및 중복 보상 방지 |
 | 리포트 | 주간·월간 조회, 기간 이동, 지출 합계, 예산 변경, 총평 |
 | 성장 및 꾸미기 | XP·레벨, 포인트, 아이템 장착·해제, 테마 변경 및 가구 배치 저장 |
-| 소셜 | 친구 검색, 요청, 수락 및 공개 프로필 조회 |
+| 소셜 | 친구 검색, 요청, 수락, 공개 프로필 조회 및 친구 랭킹 |
 | 웹 UI | PC 및 모바일 브라우저의 화면 배치, 입력, 탐색 및 표시 상태 |
+
+### 백엔드 자동 테스트
+
+`api/test/`의 테스트는 챌린지 정산·보상, 챌린지 기록, 예산 변경과 재생성, 친구 관계, 닉네임·랭킹, 거래 가져오기, 카테고리별 월 합계, 시드 생성을 다룹니다. `conftest.py`는 기본적으로 임시 SQLite를 사용하고, 무거운 AI 엔진·LLM 모듈은 대역으로 대체합니다.
+
+```powershell
+# api/ 에서 실행 (pytest가 설치되어 있어야 합니다)
+.\.venv\Scripts\python.exe -m pytest test -q
+```
+
+`TEST_DATABASE_URL`을 지정하면 해당 DB에서 테스트를 실행할 수 있습니다. 테스트가 테이블을 삭제하고 다시 만들기 때문에, **배포 환경 DB 주소는 절대 지정하지 않습니다.** PostgreSQL 환경의 동시성 점검은 `test/pg_concurrency_check.py`로 별도 수행합니다.
 
 ### 개발용 확인 명령어
 
@@ -591,7 +661,8 @@ npx tsc --noEmit
 | 담당 분야 | 팀원 | 주요 영역 |
 | --- | --- | --- |
 | AI / 예측 엔진 | 신희조 | 소비 데이터 전처리, 지출 예측, 챌린지 분석 및 AI 코칭 |
-| Backend | 윤수연, 박은수 | 서버 API, 데이터 관리 및 서비스 기능 연동 |
+| Backend | 윤수연 | 인증·사용자·거래 API, DB 모델링, 챌린지 검증·정산과 보상 로직, 예산·리포트·소셜 API, 상점·인벤토리 구조 설계 및 API, 거래처 기반 카테고리 자동 분류, 시드 데이터, 배포 |
+| Backend | 박은수 | 서버 API, 데이터 관리 및 서비스 기능 연동 |
 | Frontend (Mobile / Web) | 박은수 | 사용자 인터페이스, 화면 구성 및 API 연동 |
 
 ---
